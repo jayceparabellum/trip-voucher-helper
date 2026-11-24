@@ -23,20 +23,20 @@ How a field technician takes a work trip from assignment to a submitted expense 
 ### 1. Plan the trip
 - **Inputs:** job site, dates, travel days; the GSA per diem for the locality ([gsa.gov](https://www.gsa.gov/travel/plan-book/per-diem-rates), by ZIP and month); flight and hotel searches.
 - **Work:**
-  - Look up the lodging cap and the M&IE rate (full day, plus 75% for the first and last travel days).
+  - Look up the lodging cap and the M&IE rate: full day, and 75% only for home to the first site and the last site to home. A travel day straight from one job site to another is a full day at the new site's rate.
   - Shortlist nonstop flights and note the bag fees.
   - Shortlist hotels **with a kitchen**, at or under the lodging cap. Never a resort.
   - Work out the max allowable: lodging (nights × cap) + M&IE (see the M&IE rules).
 - **Outputs:** a trip folder named `YYYY-MM_City-ST`, and a trip plan from [templates/trip-plan-template.md](templates/trip-plan-template.md).
 
 ### 2. Get approval when needed
-- **When:** a fare is above market or over per diem (holiday travel, last-minute changes); any purchase of material, tools or equipment; a card or travel-form exception.
+- **When:** a fare is above market or over per diem (holiday travel, last-minute changes); a hotel whose nightly rate is over the GSA lodging allowance (to the Field Technician Operations Manager, **before** booking or paying; if it isn't approved, you pay the difference over GSA); any purchase of material, tools or equipment; a card or travel-form exception.
 - **Work:** draft the request with the evidence attached as PNG (the receipt, the quote, or a screenshot of comparable fares). Use [templates/approval-request-above-market-airfare.md](templates/approval-request-above-market-airfare.md).
 - **Gate:** you review and send every email yourself. Keep the written approval with the trip.
 
 ### 3. Book
 - **You** book and pay. An assistant never enters card numbers or passwords.
-- Lodging at or under per diem. Never a resort.
+- Lodging at or under per diem, or over it only with the Operations Manager's approval on file. Never a resort.
 - **Outputs:** confirmation emails; confirmation numbers in your trip plan, which stays on your own machine.
 
 ### 4. Open the trackers *(App)*

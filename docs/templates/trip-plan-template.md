@@ -41,7 +41,7 @@ Locality: **<locality / county>**
 
 ## Picks and approvals
 - Flight: <pick>. Above market? <yes/no>. If yes, request approval before booking.
-- Hotel: <pick>. Under cap? <yes/no>.
+- Hotel: <pick>, $<rate>/night vs GSA $<cap>. Over GSA? <yes/no>. If yes, email the Field Technician Operations Manager for approval before booking or paying. Decision: <approved / not approved (you pay the difference)>.
 - Purchases needing approval (material, tools, equipment): <list or none>.
 
 ## Booked

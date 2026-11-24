@@ -14,6 +14,10 @@ These are the entry rules that the [SOP](SOP.md) and the Trip Voucher Helper fol
 - Claim the **folio** nightly room rate (the receipt), capped at the GSA lodging rate. Never claim the per diem rate in place of the receipt.
 - In Unanet's lodging per diem wizard, the GSA rate is the allowance and the folio rate is the daily rate.
 - Book at or under per diem. If a stay looks likely to cost more, pick a different hotel with a kitchen.
+- **Over the GSA allowance (from 11/24/2026):** if the nightly rate is over the GSA lodging rate for the site ZIP, email the **Field Technician Operations Manager** for approval **before** you book or pay. Include the hotel, nightly rate vs the GSA allowance, nights, total overage and the cheaper options you checked.
+  - Approved: the company covers the whole amount.
+  - Not approved: the company pays up to the GSA allowance and you pay the difference.
+  - Keep the decision with the trip plan.
 
 ## Meals and incidentals (M&IE)
 - GSA M&IE rate for the job site's locality. No receipt.
@@ -45,6 +49,7 @@ These are the entry rules that the [SOP](SOP.md) and the Trip Voucher Helper fol
 - Unanet's auto-filled wizard summary (vendor, location and so on) is fine to leave.
 
 ## Approvals
+- Lodging over the GSA allowance goes to the Field Technician Operations Manager before booking (see Lodging).
 - Above-market fares, fares over per diem, and purchases of material, tools or equipment need your manager's written approval. Keep it with the trip.
 - If an overweight bag charge is likely (a heavy toolbox), say so in the same request.
 

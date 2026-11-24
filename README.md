@@ -51,7 +51,8 @@ The app can't upload receipt images to Google Drive. Paste each Drive link into 
 | Item | Rule |
 |---|---|
 | M&IE | GSA rate. **75% only on the first day (home to the first site) and the last day (last site to home).** Every other day is full. A site-to-site travel day is claimed once, on the new trip, at 100% of the new site's rate. No receipt. |
-| Lodging | Folio nightly rate, capped at the GSA lodging rate. All room taxes and fees go in the Tax box. |
+| Lodging | Folio nightly rate, capped at the GSA lodging rate. All room taxes and fees go in the Tax box. Over the GSA rate only with the Field Technician Operations Manager's approval before booking; if not approved, you pay the difference. |
+| Approval in progress | Never click Edit on a report in approval; it resets it to In Use. |
 | Parking | (daily cost + tax) × days, on one line |
 | Airfare | One line at the total fare, taxes included |
 | Separate tax line | Only for material, power tools, printing & copying, or equipment |
