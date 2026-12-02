@@ -85,6 +85,8 @@ How a field technician takes a work trip from assignment to a submitted expense 
 ### 8. Enter lines in Unanet
 - One line per expense, following the [entry rules](Expense-Report-Rules.md). The app's **Review** tab lists each line in date order with "How to enter".
 - **Lodging:** use the per diem wizard. The GSA rate is the allowance and the folio rate is the daily rate. All taxes and fees go in the Tax box.
+  - If the folio shows **different nightly rates**, enter each rate separately for its own nights. Never average them and never claim the per diem instead. The app splits them for you when you type the rates night by night (for example `117, 107`).
+- **Local work at your home station** isn't a trip: no lodging or M&IE. Track its expenses as a Local Work trip (`L-001`…); see the [entry rules](Expense-Report-Rules.md#local-work-home-station).
 - **M&IE:** use the per diem wizard. No receipt.
 - Leave **Comments** empty.
 - **Gate:** save the report; don't submit yet. Write a comment only when your approver asks for specific text.

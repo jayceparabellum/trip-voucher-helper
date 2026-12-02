@@ -13,6 +13,7 @@ These are the entry rules that the [SOP](SOP.md) and the Trip Voucher Helper fol
 ## Lodging
 - Claim the **folio** nightly room rate (the receipt), capped at the GSA lodging rate. Never claim the per diem rate in place of the receipt.
 - In Unanet's lodging per diem wizard, the GSA rate is the allowance and the folio rate is the daily rate.
+- **Different nightly rates on one folio (from 12/01/2026):** list each rate **separately** for its own nights, for example $117 for the first night and $107 for the second. Never average the rates, and never claim the per diem in their place. Enter one lodging line per rate (or rate period) in Unanet; each rate is still capped at the GSA allowance.
 - Book at or under per diem. If a stay looks likely to cost more, pick a different hotel with a kitchen.
 - **Over the GSA allowance (from 11/24/2026):** if the nightly rate is over the GSA lodging rate for the site ZIP, email the **Field Technician Operations Manager** for approval **before** you book or pay. Include the hotel, nightly rate vs the GSA allowance, nights, total overage and the cheaper options you checked.
   - Approved: the company covers the whole amount.
@@ -29,6 +30,12 @@ These are the entry rules that the [SOP](SOP.md) and the Trip Voucher Helper fol
   - In the Travel tracker, write `M&IE full day (continuous travel site to site)` in that meals row's Business purpose. The tracker's GSA M&IE check then allows 100% on a trip's start or end date.
   - In the app: on the old trip tick "My last travel day goes straight to the next job site". On the new trip tick "I traveled straight here from another job site".
 - A free hotel breakfast is **not** deducted. A government-provided meal is.
+
+## Local work (home station)
+- Work at your home station is **not a TDY trip**: no lodging and no GSA per diem (M&IE).
+- Still track its expenses (rideshare, parking, supplies) in the Travel tracker as a **Local Work** trip: Trip ID `L-001`, `L-002`… one per job, Purpose "Local Work", no GSA rates.
+- Don't name the job or site until it's confirmed. Extend the trip's End date as new receipts come in.
+- A rideshare **charge summary** email is not a receipt. Add the row as receipt pending (Receipt? = No, card blank) and finish it from the final trip receipt.
 
 ## Receipts
 - Real photos or screenshots of the actual receipt only. **Never a typed transcription.**

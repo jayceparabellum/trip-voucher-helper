@@ -395,9 +395,15 @@ const FAQ = [
   {id:"lodging", chip:"How do I claim my hotel?", keys:["hotel","lodging","folio","room","nightly","resort","kitchen"], a:
 `Claim the folio's nightly room rate, capped at the GSA lodging rate.
 - In Unanet's lodging per diem wizard, the GSA rate is the allowance and the folio rate is the daily rate.
+- **Different nightly rates on the folio:** list each rate separately for its own nights (for example $117 one night and $107 the next). Never average them, and never claim the per diem instead. Type the rates night by night in the receipt card, like 117, 107.
 - All room taxes and fees go in the lodging line's Tax box.
 - The receipt is the **final folio** from checkout, not the reservation.
 - Book at or under per diem. If a stay looks likely to cost more, pick a different hotel with a kitchen. Never book a resort.`},
+  {id:"local", chip:"I'm working at my home station", keys:["local","home station","local work","home","in town","not a trip"], a:
+`Work at your home station is not a TDY trip: no lodging and no GSA per diem (M&IE).
+- Still track its expenses (rideshare, parking, supplies) in the Travel tracker as a **Local Work** trip, one per job, with Purpose "Local Work".
+- Don't name the job or site until it's confirmed.
+- A rideshare "charge summary" email is not a receipt. Add the row as receipt pending and wait for the final trip receipt.`},
   {id:"mie", chip:"How is M&IE figured?", keys:["m&ie","mie","meals","meal","food","lunch","dinner","receipt for meals","receipt for food","meal receipt","per diem","incidental","75","travel day","breakfast"], a:
 `M&IE uses the GSA rate for the location.
 - **75% only on the first day** (home to the first job site) **and the last day** (last job site back home).
@@ -492,13 +498,29 @@ function receiptLines(r, pd){
   const base = { date: f.date || "", vendor: f.vendor || "", receipt: r, cat: c || "Uncategorized" };
   if (c === "Lodging"){
     const nights = num(f.nights) ?? (pd ? pd.nights : null);
-    let rate = num(f.nightlyRate);
-    if (rate == null && total != null && nights) rate = r2((total - tax) / nights);
+    // Folio rates: one rate for every night ("112") or one per night ("117, 107"). Never averaged from the total.
+    const rates = String(f.nightlyRate ?? "").split(/[\s,;\/]+/).map(x => num(x.replace(/[$]/g, ""))).filter(x => x != null);
     const cap = pd ? pd.cap : null;
-    const claimed = (rate != null && cap != null) ? Math.min(rate, cap) : rate;
-    const amount = (claimed != null && nights) ? r2(claimed * nights) : null;
-    out.push({ ...base, amount, tax, detail: nights && rate != null ? `${nights} night${nights>1?"s":""} × ${money(claimed)}${rate > (cap ?? Infinity) ? " (capped)" : ""}` : "Nights and nightly rate needed",
-      how: `Lodging per diem wizard. Allowance ${money(cap)}/night, daily rate ${money(rate)}. All room taxes and fees ${money(tax)} in the Tax box.`, over: rate != null && cap != null && rate > cap, rate, nights });
+    const perNight = !nights ? [] : rates.length === 1 ? Array(nights).fill(rates[0]) : rates.length === nights ? rates : [];
+    if (!perNight.length){
+      const why = !nights ? "Nights and nightly rate needed" : !rates.length ? "Enter each night's room rate from the folio (never an average)" : `${rates.length} rates for ${nights} nights: enter one rate per night`;
+      out.push({ ...base, amount: null, tax, detail: why, how: "Lodging per diem wizard. Use the folio's nightly rates; if they differ, each rate gets its own line.", over: false, rate: null, nights, rateBad: !!nights });
+      return out;
+    }
+    const periods = [];
+    perNight.forEach((rt, i) => { const p = periods[periods.length - 1]; if (p && p.rate === rt) p.n++; else periods.push({ rate: rt, n: 1, from: i + 1 }); });
+    const room = perNight.reduce((a, b) => a + b, 0);
+    let taxLeft = tax;
+    periods.forEach((p, k) => {
+      const claimed = cap != null ? Math.min(p.rate, cap) : p.rate;
+      const ptax = k === periods.length - 1 ? r2(taxLeft) : r2(room ? tax * p.rate * p.n / room : 0);
+      taxLeft = r2(taxLeft - ptax);
+      const which = periods.length > 1 ? `Night${p.n > 1 ? "s" : ""} ${p.from}${p.n > 1 ? "–" + (p.from + p.n - 1) : ""} of ${nights}: ` : "";
+      out.push({ ...base, amount: r2(claimed * p.n), tax: ptax,
+        detail: `${which}${p.n} night${p.n > 1 ? "s" : ""} × ${money(claimed)}${p.rate > (cap ?? Infinity) ? " (capped)" : ""}`,
+        how: `Lodging per diem wizard${periods.length > 1 ? ", its own line for these nights (rates differ, never averaged)" : ""}. Allowance ${money(cap)}/night, daily rate ${money(p.rate)}. Taxes and fees ${money(ptax)} in the Tax box${periods.length > 1 ? " (split by room cost; use the folio's own per-night taxes if it shows them)" : ""}.`,
+        over: cap != null && p.rate > cap, rate: p.rate, nights: p.n });
+    });
   } else if (c === "Parking"){
     const days = num(f.days), daily = num(f.dailyRate), dtax = num(f.dailyTax) || 0;
     const amount = (days && daily != null) ? r2((daily + dtax) * days) : total;
@@ -562,6 +584,7 @@ function checks(m){
     if (l.over) add("warn", `${l.vendor||"Hotel"}: folio rate ${money(l.rate)} is over the GSA rate. Claimed at ${money(pd.cap)}/night; the difference is yours unless approved.`);
     if (l.aboveMarket) add("warn", `${l.vendor||"Airfare"}: marked above market. Keep your manager's written approval with this trip.`);
     if (l.cat === "Lodging" && (!l.nights)) add("bad", `${l.vendor||"Hotel"}: enter the number of nights.`);
+    if (l.cat === "Lodging" && l.rateBad) add("bad", `${l.vendor||"Hotel"}: ${l.detail}.`);
   }
   const seen = new Map();
   for (const r of S.receipts){ const k = [r.f.vendor||"", r.f.date||"", num(r.f.total)].join("|"); if (r.f.vendor && r.f.date && num(r.f.total) != null){ if (seen.has(k)) add("warn", `${r.f.vendor} on ${fmtD(r.f.date)} for ${money(num(r.f.total))} appears twice. Remove the duplicate.`); else seen.set(k, r); } }
@@ -833,7 +856,7 @@ function cardHTML(r){
   const opt = ['<option value="">Choose…</option>', ...CATS.map(x => `<option${x===c?" selected":""}>${esc(x)}</option>`)].join("");
   const fld = (k, label, attrs="", cls="") => `<label class="f ${cls}">${label}<input data-k="${k}" value="${esc(f[k])}" ${attrs}></label>`;
   let extra = "";
-  if (c === "Lodging") extra = fld("nights","Nights",'inputmode="numeric"') + fld("nightlyRate","Nightly room rate",'inputmode="decimal" placeholder="$"');
+  if (c === "Lodging") extra = fld("nights","Nights",'inputmode="numeric"') + fld("nightlyRate","Nightly room rate(s)",'inputmode="text" placeholder="$ e.g. 117, 107" title="One rate, or one per night if the folio rates differ. Never an average."');
   if (c === "Parking") extra = fld("days","Days",'inputmode="numeric"') + fld("dailyRate","Daily cost",'inputmode="decimal" placeholder="$"') + fld("dailyTax","Daily tax",'inputmode="decimal" placeholder="$"');
   if (c === "Airfare") extra = `<label class="check wide"><input type="checkbox" data-k="aboveMarket"${f.aboveMarket?" checked":""}><span>Above market (needs manager approval)</span></label>`;
   const bk = bookOf(r), sel = (k, label, list, cls="") => { const v = f[k] || ""; const all = v && !list.includes(v) ? [v, ...list] : list; return `<label class="f ${cls}">${label}<select data-k="${k}"><option value="">Choose…</option>${all.map(x => `<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select></label>`; };
@@ -958,7 +981,7 @@ async function readReceipts(){
       const prompt = `These images are travel expense receipts from a work trip${t.start ? ` (${t.start} to ${t.end}${t.loc ? ", " + t.loc : ""})` : ""}. ${map.join("; ")}.
 For each receipt, read what is printed. Do not guess: use null for anything you cannot read.
 Reply with only a JSON array, one object per receipt in order:
-{"n":1,"category":one of ${JSON.stringify(CATS)},"vendor":"short vendor name","date":"YYYY-MM-DD (transaction or checkout date)","total":number (grand total paid),"tax":number or null (all taxes and fees; for hotels include occupancy, lodging, tourism and daily fees),"nights":number or null (hotels),"nightlyRate":number or null (hotel room rate per night before tax),"days":number or null (parking),"dailyRate":number or null (parking),"dailyTax":number or null (parking),"issue":null or a short sentence if this is not the real receipt (for example an Uber charge summary instead of the trip receipt, an Amazon confirmation email that does not list items, a hotel reservation instead of the final folio) or the image is unreadable}`;
+{"n":1,"category":one of ${JSON.stringify(CATS)},"vendor":"short vendor name","date":"YYYY-MM-DD (transaction or checkout date)","total":number (grand total paid),"tax":number or null (all taxes and fees; for hotels include occupancy, lodging, tourism and daily fees),"nights":number or null (hotels),"nightlyRate":number, array of numbers, or null (hotel room rate before tax; if the folio shows different rates on different nights, give one number per night in order; never an average),"days":number or null (parking),"dailyRate":number or null (parking),"dailyTax":number or null (parking),"issue":null or a short sentence if this is not the real receipt (for example an Uber charge summary instead of the trip receipt, an Amazon confirmation email that does not list items, a hotel reservation instead of the final folio) or the image is unreadable}`;
       try {
         const res = await sample.json(prompt, { images: imgs, modelTier: "default" });
         const arr = Array.isArray(res) ? res : (res && Array.isArray(res.receipts) ? res.receipts : []);
@@ -969,6 +992,7 @@ Reply with only a JSON array, one object per receipt in order:
           if (o.category && CATS.includes(o.category)) set("category", o.category);
           set("vendor", o.vendor); if (o.date && /^\d{4}-\d{2}-\d{2}$/.test(o.date)) set("date", o.date);
           for (const k of ["total","tax","nights","nightlyRate","days","dailyRate","dailyTax"]) if (typeof o[k] === "number" && isFinite(o[k])) set(k, o[k]);
+          if (Array.isArray(o.nightlyRate) && o.nightlyRate.length && o.nightlyRate.every(x => typeof x === "number" && isFinite(x))) set("nightlyRate", o.nightlyRate.join(", "));
           r.ai = { issue: o.issue ? String(o.issue).slice(0, 160) : null }; done++;
         });
       } catch (e) {
