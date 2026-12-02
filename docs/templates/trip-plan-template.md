@@ -24,6 +24,7 @@ Locality: **<locality / county>**
 
 **Max allowable**
 - Lodging: nights × $<cap>. Taxes go in the lodging line's Tax box.
+- At checkout, record each night's rate from the folio. If the rates differ, list each one separately for its own nights; never average them or claim the per diem instead.
 - M&IE: 75% on the first day (from home) + full days + 75% on the last day (to home). A site-to-site day is 100% of the new site's rate.
 
 ## Options
